@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VORTA LINUX - Custom OS Documentation</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <nav class="container hidden">
+        <div class="logo" style="display: flex; align-items: center; gap: 15px;">
+            <img src="img/logo.jpg" alt="Vorta Linux Logo" style="height: 60px; width: auto; object-fit: contain;">
+            
+            <span style="font-size: 1.8rem; font-weight: bold; line-height: 1;">
+                VORTA<span style="color:var(--text-secondary)"> LINUX</span>
+            </span>
+        </div>
+        <div class="nav-links">
+            <a href="#about">Specs</a>
+            <a href="#guide">Build Log</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#team">Team</a>
+            <a href="https://drive.google.com/file/d/1TsczB2jTWIDljMTYrEMz6M1PFo14sxR5/view?usp=sharing" class="btn-primary" target="_blank">Download ISO</a>
+        </div>
+    </nav>
+
+    <header class="container hero hidden">
+        <h1>Modifikasi OS<br>Versi Vorta Linux</h1>
+        <p>Dokumentasi lengkap pembangunan distro Linux dari kernel minimal hingga lingkungan desktop siap pakai.</p>
+
+        <div class="hero-stats">
+            <div class="stat-item">
+                <h3>GNOME 46</h3>
+                <p>Desktop Environment</p>
+            </div>
+            <div class="stat-item">
+                <h3>Ubuntu 20.04 LTS</h3>
+                <p>Base System</p>
+            </div>
+            <div class="stat-item">
+                <h3>GDM3</h3>
+                <p>Display Manager</p>
+            </div>
+            <div class="stat-item">
+                <h3>Plymouth</h3>
+                <p>Boot Animation</p>
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="container hidden">
+        <div class="section-header">
+            <h2>System Specifications</h2>
+            <p>Detail teknis lingkungan pengembangan dan target sistem.</p>
+        </div>
+        <table class="specs-table">
+            <tr>
+                <th>Component</th>
+                <th>Specification</th>
+            </tr>
+            <tr>
+                <td>Kernel</td>
+                <td>Linux 5.10.0-8-amd64 (LTS)</td>
+            </tr>
+            <tr>
+                <td>Shell</td>
+                <td>Bash 5.1.4</td>
+            </tr>
+            <tr>
+                <td>Theme</td>
+                <td>Arc-Dark (GTK3/4)</td>
+            </tr>
+            <tr>
+                <td>Icons</td>
+                <td>Papirus-Dark Adapter</td>
+            </tr>
+            <tr>
+                <td>Resolution</td>
+                <td>1920x1080 (Boot), Dynamic (Desktop)</td>
+            </tr>
+            <tr>
+                <td>Bootloader</td>
+                <td>GRUB 2.06 Custom</td>
+            </tr>
+        </table>
+    </section>
+
+    <section id="guide" class="container text-center">
+        <div class="section-header hidden">
+            <h2>Process Documentation</h2>
+            <p>Langkah-langkah teknis instalasi dan konfigurasi.</p>
+        </div>
+
+        <div class="timeline">
+
+            <!-- Step 1 -->
+            <div class="timeline-item hidden">
+                <span class="timeline-number">01</span>
+                <div class="timeline-content">
+                    <h3>Base System Installation</h3>
+                    <p>Instalasi dilakukan menggunakan image <strong>Ubuntu Server</strong>
+                            Netinstall</strong> pada VMware. Sistem awal ini murni CLI (Command Line Interface).</p>
+                    <div class="code-block">
+                        <pre><span class="token-comment"># Login sebagai root dan update repository</span>
+<span class="token-cmd">sudo</span> apt update && <span class="token-cmd">sudo</span> apt upgrade -y</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="timeline-item hidden">
+                <span class="timeline-number">02</span>
+                <div class="timeline-content">
+                    <h3>Desktop Environment (GUI)</h3>
+                    <p>Memilih GNOME karena tampilan modern dan fitur nya yang lengkap</p>
+                    <div class="code-block">
+                        <pre><span class="token-comment"># Install GNOME Desktop dan GDM3</span>
+<span class="token-cmd">sudo</span> apt install gnome-shell gdm3 -y
+
+<span class="token-comment"># Reboot untuk masuk ke mode grafis</span>
+<span class="token-cmd">sudo</span> reboot</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="timeline-item hidden">
+                <span class="timeline-number">03</span>
+                <div class="timeline-content">
+                    <h3>Essential Applications</h3>
+                    <p>Menambahkan paket aplikasi standar untuk produktivitas lab dan monitoring sistem.</p>
+                    <div class="code-block">
+                        <pre><span class="token-comment"># Install app pendukung</span>
+<span class="token-cmd">sudo</span> apt install vim neofetch htop firefox gedit gnome-terminal -y
+
+<span class="token-comment"># Auto-run neofetch saat terminal dibuka</span>
+<span class="token-cmd">echo</span> "neofetch" >> ~/.bashrc</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="timeline-item hidden">
+                <span class="timeline-number">04</span>
+                <div class="timeline-content">
+                    <h3>Theming & UI Customization</h3>
+                    <p>Mengganti wallpaper default dan menerapkan tema Arc-Dark untuk tampilan profesional.</p>
+                    <div class="code-block">
+                        <pre><span class="token-comment"># Copy wallpaper ke system apps</span>
+<span class="token-cmd">sudo</span> cp wallpaper.jpg /usr/share/backgrounds/
+
+<span class="token-comment"># Apply wallpaper via CLI GNOME</span>
+<span class="token-cmd">gsettings</span> set org.gnome.desktop.background picture-uri 'file:///usr/share/backgrounds/wallpaper.jpg'
+
+<span class="token-comment"># Install GNOME Tweaks untuk manajemen tema</span>
+<span class="token-cmd">sudo</span> apt install gnome-tweaks arc-theme papirus-icon-theme -y
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="timeline-item hidden">
+                <span class="timeline-number">05</span>
+                <div class="timeline-content">
+                    <h3>Plymouth Boot Animation</h3>
+                    <p>Membuat animasi boot screen custom dengan Script Plymouth. Logo berukuran 400x300px ditempatkan
+                        di tengah layar.</p>
+                    <div class="code-block">
+                        <pre><span class="token-comment"># 1. Install Plymouth</span>
+<span class="token-cmd">sudo</span> apt install plymouth plymouth-themes -y
+
+<span class="token-comment"># 2. Buat direktori tema</span>
+<span class="token-cmd">sudo</span> mkdir /usr/share/plymouth/themes/vortalinux-splash
+<span class="token-cmd">sudo</span> cp logo.png /usr/share/plymouth/themes/vortalinux-splash/
+
+<span class="token-comment"># 3. Buat File Konfigurasi (.plymouth)</span>
+<span class="token-cmd">sudo</span> nano /usr/share/plymouth/themes/vortalinux-splash/vortalinux-splash.plymouth
+
+<span class="token-comment"># Isi File:</span>
+[Plymouth Theme]
+Name=vortalinux Splash
+ModuleName=script
+ImageDir=/usr/share/plymouth/themes/vortalinux-splash
+ScriptFile=/usr/share/plymouth/themes/vortalinux-splash/vortalinux-splash.script
+
+<span class="token-comment"># 4. Buat Script Animasi (.script)</span>
+logo_image = Image("logo.png");
+logo_sprite.SetX(Screen.Width / 2 - logo_image.GetWidth() / 2);
+logo_sprite.SetY(Screen.Height / 2 - logo_image.GetHeight() / 2);
+
+<span class="token-comment"># 5. Apply Theme</span>
+<span class="token-cmd">sudo</span> plymouth-set-default-theme vortalinux-splash
+<span class="token-cmd">sudo</span> update-initramfs -u</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 6 -->
+            <div class="timeline-item hidden">
+                <span class="timeline-number">06</span>
+                <div class="timeline-content">
+                    <h3>GRUB & Login Screen</h3>
+                    <p>Kustomisasi bootloader dan layar login agar senada dengan wallpaper desktop.</p>
+                    <div class="code-block">
+                        <div class="code-block">
+                            <pre><span class="token-comment"># Edit GRUB Config</span>
+                        <span class="token-cmd">sudo</span> nano /etc/default/grub
+
+                        <span class="token-comment"># Tambahkan baris latar belakang GRUB</span>
+                        GRUB_BACKGROUND="/usr/share/backgrounds/wallpaper.jpg"
+                        GRUB_TIMEOUT=5
+
+                        <span class="token-comment"># Update GRUB agar perubahan tersimpan</span>
+                        <span class="token-cmd">sudo</span> update-grub
+
+                        <span class="token-comment"># Login Screen (GDM3) kustomisasi via 'gdm-settings'</span>
+                        <span class="token-cmd">sudo</span> apt install gdm-settings -y</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 7 -->
+            <div class="timeline-item hidden">
+                <span class="timeline-number">07</span>
+                <div class="timeline-content">
+                    <h3>System Identity</h3>
+                    <p>Mengubah identitas distro di <code>lsb-release</code>.</p>
+                    <div class="code-block">
+                        <pre><span class="token-cmd">sudo</span> nano /etc/lsb-release
+
+<span class="token-comment"># Ubah isi file:</span>
+DISTRIB_ID=VORTALINUX
+DISTRIB_RELEASE=1.0
+DISTRIB_DESCRIPTION="VORTA LINUX 1.0 (CLI to GUI Build)"</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 8 -->
+            <div class="timeline-item hidden">
+                <span class="timeline-number">08</span>
+                <div class="timeline-content">
+                    <h3>Remastering ISO</h3>
+                    <p>Tahap terakhir adalah membungkus sistem yang sudah jadi menjadi file ISO yang bisa di-install di
+                        mesin lain menggunakan Systemback.</p>
+                    <div class="code-block">
+                        <pre><span class="token-cmd">sudo</span> apt install systemback -y
+<span class="token-cmd">sudo</span> systemback</pre>
+                    </div>
+                    <p>Pilih menu <strong>"Create Live System"</strong> > Beri nama > Convert to ISO.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- NEW GALLERY SECTION -->
+    <section id="gallery" class="container">
+        <div class="section-header hidden">
+            <h2>Showcase</h2>
+            <p>Tampilan visual Vorta Linux hasil kustomisasi.</p>
+        </div>
+
+        <div class="gallery-grid">
+            <!-- Screenshot 1 -->
+            <div class="gallery-item hidden">
+                <!-- REPLACE WITH: <img src="screenshots/login.jpg" alt="Login Screen"> -->
+                <img src="img/screenshots/login.jpg" alt="Login Screen" style="width:100%; height:auto; display:block;">
+                <div class="gallery-placeholder">
+                    <i class="fas fa-lock"></i>
+                    <span>Login Screen</span>
+                </div>
+                <div class="gallery-caption">Custom GDM Login Screen</div>
+            </div>
+
+            <!-- Screenshot 2 -->
+            <div class="gallery-item hidden">
+                <!-- REPLACE WITH: <img src="screenshots/desktop.jpg" alt="Desktop"> -->
+                <img src="img/screenshots/desktop.jpg" alt="Desktop" style="width:100%; height:auto; display:block;">
+                <div class="gallery-placeholder">
+                    <i class="fas fa-desktop"></i>
+                    <span>GNOME Desktop</span>
+                </div>
+                <div class="gallery-caption">Arc-Dark Theme & Wallpaper</div>
+            </div>
+
+            <!-- Screenshot 3 -->
+            <div class="gallery-item hidden">
+                <!-- REPLACE WITH: <img src="screenshots/terminal.jpg" alt="Terminal"> -->
+                <img src="img/screenshots/terminal.jpg" alt="Terminal" style="width:100%; height:auto; display:block;">
+                <div class="gallery-placeholder">
+                    <i class="fas fa-terminal"></i>
+                    <span>Terminal</span>
+                </div>
+                <div class="gallery-caption">Custom Shell & System Info</div>
+            </div>
+
+            <!-- Screenshot 4 -->
+            <div class="gallery-item hidden">
+                <!-- REPLACE WITH: <img src="screenshots/boot.jpg" alt="Boot"> -->
+                <img src="img/screenshots/boot.jpg" alt="Boot" style="width:100%; height:auto; display:block;">
+                <div class="gallery-placeholder">
+                    <i class="fas fa-rocket"></i>
+                    <span>Custom GRUB Bootloader</span>
+                </div>
+                <div class="gallery-caption">Vorta Linux Custom Splash</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW TEAM SECTION -->
+    <section id="team" class="container">
+        <div class="section-header hidden">
+            <h2>Our Team</h2>
+            <p>Mahasiswa Sistem Operasi ITENAS 2025</p>
+        </div>
+
+        <div class="team-grid">
+            <!-- Member 1 -->
+            <div class="team-card hidden">
+                <div class="avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h3>152024090</h3>
+                <h3>Ahmad Ripai</h3>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/ahmad-ripaii" target="_blank">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    
+                    <a href="https://www.instagram.com/ahmdrpai_?igsh=MTlyb21xcTh3Nm43Zg==" target="_blank">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Member 2 -->
+            <div class="team-card hidden">
+                <div class="avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h3>152024107</h3>
+                <h3>Lifyana Nailah Azzahra</h3>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/lifyana-lifyana-azzh" target="_blank">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    
+                    <a href="https://www.instagram.com/lifyhzz?igsh=MTU3MmczeHd6NDRsbA==" target="_blank">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Member 3 -->
+            <div class="team-card hidden">
+                <div class="avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h3>152024150</h3>
+                <h3>Farhan Kamil Hermansyah</h3>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/farhan-kamil-hermansyah-184850328" target="_blank">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    
+                    <a href="https://www.instagram.com/mashivee?igsh=MTM3MTQ1Y2J0cmJiYQ==" target="_blank">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="download" class="container hidden download-section">
+        <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Ready to Explore?</h2>
+        <p
+            style="color: var(--text-secondary); margin-bottom: 40px; max-width: 500px; margin-left: auto; margin-right: auto;">
+            Unduh ISO Vorta Linux atau baca dokumentasi lengkap pembangunan custom OS ini.
+        </p>
+
+        <!-- PENTING: Ganti href="#" dengan link Google Drive Anda -->
+        <a href="https://drive.google.com/file/d/1TsczB2jTWIDljMTYrEMz6M1PFo14sxR5/view?usp=sharing" class="btn-primary" style="padding: 15px 40px; font-size: 1.1rem;" target="_blank">
+            <i class="fab fa-google-drive" style="margin-right: 8px;"></i> Download ISO
+        </a>
+        <p style="margin-top: 20px; font-size: 0.8rem; opacity: 0.5;">Size: 2.4 GB • Format: .ISO</p>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>VORTA LINUX</h3>
+                    <p>Project Sistem Operasi Semester 3.<br>Institut Teknologi Nasional Bandung.</p>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="#about">Specifications</a></li>
+                        <li><a href="#guide">Installation Guide</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#team">Our Team</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="#"><i class="fab fa-github"></i> Repository</a></li>
+                        <li><a href="#"><i class="fas fa-envelope"></i> Contact Us</a></li>
+                        <li><a href="https://www.itenas.ac.id/" target="_blank"><i class="fas fa-university"></i> ITENAS
+                                Official</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Kelompok Sistem Operasi. Made with <span class="heart">❤</span> in Bandung.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
